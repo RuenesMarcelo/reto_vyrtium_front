@@ -1,0 +1,74 @@
+
+
+<div>
+
+    <header id="header" header>
+
+        <script>
+        $(document).ready(function(){
+            $('[data-toggle="tooltip"]').tooltip();
+            
+            var checkbox = $('table tbody input[type="checkbox"]');
+            $("#selectAll").click(function(){
+                if(this.checked){
+                    checkbox.each(function(){
+                        this.checked = true;                        
+                    });
+                } else{
+                    checkbox.each(function(){
+                        this.checked = false;                        
+                    });
+                } 
+            });
+            checkbox.click(function(){
+                if(!this.checked){
+                    $("#selectAll").prop("checked", false);
+                }
+            });
+        });
+        </script>
+        <div class="container">
+            <div class="table-responsive">
+                <div class="table-wrapper">
+                    <div class="table-title">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <h2>Manage <b>Clients</b></h2>
+                            </div>
+                            <a class="btn btn-success"
+                                [routerLink]="['/client']">
+                                <i class="material-icons">&#xE147;</i>
+                                <span>Add New Client</span>
+                            </a>
+
+                        </div>
+                    </div>
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let client of clients()">
+                                <td>{{ client.nombre }} {{ client.apellido
+                                    }}</td>
+                                <td>{{ client.emails[0] }}</td>
+                                <td>{{ client.direcciones[0] }}</td>
+                                <td>{{ client.categoria.nivel }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning"
+                                        [routerLink]="['/client', client._id]">Edit</button>
+                                    <button class="btn btn-sm btn-danger"
+                                        [disabled]="!puedeEliminar"
+                                        (click)="deleteClient(client._id)">Delete</button>
+
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
