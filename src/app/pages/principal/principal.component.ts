@@ -11,7 +11,7 @@ import { AuthService } from '../../shared/services/auth.service';
 @Component({
   selector: 'app-principal',
   standalone: true,
-  imports: [CommonModule, RouterModule, ClientComponent],
+  imports: [CommonModule, RouterModule],
   templateUrl: './principal.component.html',
   styleUrl: './principal.component.css'
 })
@@ -53,7 +53,7 @@ export class PrincipalComponent {
   deleteClient(id: string | undefined) {
     if (!id) return;
     if (!this.puedeEliminar) {
-    alert('❌ No tienes permisos para eliminar este cliente');
+    alert('No tienes permisos para eliminar este cliente');
     return;
   }
 

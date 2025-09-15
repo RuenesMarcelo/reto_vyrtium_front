@@ -38,8 +38,6 @@ export class ClientComponent {
   }
 
 
-  //idCliente: string  = "";
-
   nuevoCliente: Client = {
     nombre: '',
     apellido: '',
@@ -71,7 +69,7 @@ export class ClientComponent {
       }
 
       this.clientService.update(this.idCliente!, this.nuevoCliente).subscribe(() => {
-        alert('✅ Cliente actualizado');
+        alert('Cliente actualizado');
       });
     } else {
       this.clientService.create(this.nuevoCliente).subscribe(cliente => {
@@ -87,13 +85,9 @@ export class ClientComponent {
   }
 
 
-
-
-
   updateClient() {
     this.clientService.update(this.idCliente!, this.nuevoCliente).subscribe(() => {
-      alert('✅ Cliente actualizado');
-      // No navegas aquí, el botón lo hace
+      alert('Cliente actualizado');
     });
 
 

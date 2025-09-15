@@ -12,7 +12,7 @@ export class AuthGuard implements CanActivate {
     if (this.auth.isLoggedIn() && this.auth.hasRole(expectedRoles)) {
       return true;
     }
-    alert('❌ No tienes permisos para realizar esta acción');
+    alert('No tienes permisos para realizar esta acción');
     return false;
   }
 }
